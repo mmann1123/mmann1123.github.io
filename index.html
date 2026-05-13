@@ -394,7 +394,7 @@
 
   <div class="container">
     <div class="stats">
-      <div class="stat"><div class="n">2,142</div><div class="l">Citations · Scholar</div></div>
+      <div class="stat"><div class="n">2,168</div><div class="l">Citations · Scholar</div></div>
       <div class="stat"><div class="n"><span class="js-gh-repos">134</span></div><div class="l">Repos · GitHub</div></div>
       <div class="stat"><div class="n"><span class="js-gh-stars">447</span></div><div class="l">GitHub <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="color:var(--ochre-400);"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></div></div>
       <div class="stat"><div class="n">GWU</div><div class="l">Geography · DGS</div></div>
@@ -412,7 +412,7 @@
       <div>
         <p>I'm an Associate Professor in the Department of Geography &amp; Environment at <b>The George Washington University</b>, where I also serve as Director of Graduate Studies. My work sits at the intersection of <em>remote sensing</em>, <em>machine learning</em>, and <em>geospatial modeling</em> — with applications ranging from fire probability in California to crop-loss prediction, mapping urban deprivation, and monitoring household welfare in data-sparse environments across the Global South.</p>
         <p>Alongside research, I lead or co-lead two Python packages that have become widely used in the geospatial community: <b>GeoWombat</b>, which simplifies large-scale remote sensing workflows, and <b>xr_fresh</b>, which automates time-series feature extraction from gridded data. I'm also the lead author of <b>pyGIS.io</b>, a freely available online textbook that has become a common reference for geospatial programming in both academic and professional settings.</p>
-        <p>I've served as a consultant to the <b>World Bank</b>, the <b>U.S. Department of Treasury</b>, and private geospatial firms — building end-to-end pipelines that combine satellite imagery, spatial econometrics, and machine learning. My work has been supported by <b>USAID</b>, <b>Meta</b>, and the <b>National Science Foundation</b>, and published across <i>PNAS</i>, <i>PLOS ONE</i>, <i>Climatic Change</i>, <i>Ecological Economics</i>, and <i>Remote Sensing</i>.</p>
+        <p>I've served as a consultant to the <b>World Bank</b>, the <b>U.S. Department of Treasury</b>, and private geospatial firms — building end-to-end pipelines that combine satellite imagery, spatial econometrics, and machine learning. My work has been supported by <b>USAID</b>, <b>Meta</b>, and the <b>National Science Foundation</b>, <b>Rockefeller Foundation</b>, <b>World Central Kitchen</b> and published across <i>PNAS</i>, <i>PLOS ONE</i>, <i>Climatic Change</i>, <i>Ecological Economics</i>, and <i>Remote Sensing</i>.</p>
       </div>
       <div>
         <aside>
@@ -797,6 +797,18 @@
         </div>
       </a>
     </div>
+
+    <!-- GitHub contributions chart (live SVG from ghchart.rshah.org) -->
+    <a href="https://github.com/mmann1123" target="_blank" rel="noopener" class="gh-contribs" style="text-decoration:none;color:inherit;display:block;margin-top:32px;background:var(--paper);border:1px solid var(--border-1);border-radius:10px;padding:24px 28px 20px;transition:border-color 160ms ease, box-shadow 160ms ease;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-family:var(--font-sans);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-3);font-weight:600;margin-bottom:4px;">GitHub activity</div>
+          <div style="font-family:var(--font-serif);font-weight:600;font-size:20px;color:var(--ink);letter-spacing:-0.01em;"><span id="gh-contrib-total" style="color:var(--terracotta-600);">—</span> contributions, last 12 months</div>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--fg-3);">github.com/mmann1123 ↗</span>
+      </div>
+      <img src="https://ghchart.rshah.org/92603e/mmann1123" alt="mmann1123 GitHub contributions, last 12 months" style="display:block;width:100%;height:auto;" loading="lazy"/>
+    </a>
   </div>
 </section>
 
@@ -853,6 +865,8 @@
         <div class="client"><div class="org">Meta</div><div class="role">Funded research</div></div>
         <div class="client"><div class="org">IFPRI</div><div class="role">Agricultural analytics</div></div>
         <div class="client"><div class="org">NSF</div><div class="role">Interdisciplinary PI</div></div>
+        <div class="client"><div class="org">Rockefeller Foundation</div><div class="role">Funded research</div></div>
+        <div class="client"><div class="org">World Central Kitchen</div><div class="role">Funded research</div></div>
       </div>
     </div>
   </div>
@@ -964,6 +978,18 @@
     document.querySelectorAll('.js-gh-repos').forEach(n => n.textContent = count.toLocaleString());
     document.querySelectorAll('.js-gh-stars').forEach(n => n.textContent = stars.toLocaleString());
   } catch (e) { console.warn('github stats failed', e); }
+})();
+
+// Live total contributions for the chart card
+(async function () {
+  try {
+    const r = await fetch('https://github-contributions-api.jogruber.de/v4/mmann1123?y=last');
+    if (!r.ok) return;
+    const data = await r.json();
+    const total = data && data.total && (data.total.lastYear ?? Object.values(data.total).reduce((a,b)=>a+b,0));
+    const el = document.getElementById('gh-contrib-total');
+    if (el && total != null) el.textContent = total.toLocaleString();
+  } catch (e) { console.warn('contributions fetch failed', e); }
 })();
 </script>
 
