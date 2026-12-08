@@ -188,6 +188,53 @@
   .course h4 { font-family: var(--font-serif); font-weight: 600; font-size: 17px; color: var(--ink); margin: 0 0 8px; letter-spacing: -0.005em; }
   .course p { font-family: var(--font-serif); font-size: 13.5px; line-height: 1.55; color: var(--ink-2); margin: 0; }
 
+
+  /* --- Grants (dark band, distinct from consulting) --- */
+  section.band.grants { background: var(--moss-700); color: var(--paper); border-top: 0; }
+  .grants .section-head h2 { color: var(--paper); }
+  .grants .section-head h2 .num { color: var(--ochre-200); }
+  .grants .section-head .sublink { color: var(--moss-100); border-bottom-color: rgba(250,246,239,0.3); }
+  .grant-kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(250,246,239,0.18); border-bottom: 1px solid rgba(250,246,239,0.18); margin-bottom: 36px; }
+  .grant-kpi { padding: 22px 20px; border-right: 1px solid rgba(250,246,239,0.18); }
+  .grant-kpi:last-child { border-right: 0; }
+  .grant-kpi .n { font-family: var(--font-serif); font-weight: 600; font-size: 40px; letter-spacing: -0.02em; color: var(--ochre-100); line-height: 1.1; }
+  .grant-kpi .l { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--moss-200); font-weight: 600; margin-top: 6px; }
+  .grant-feature { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; background: var(--paper); color: var(--ink); border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; position: relative; overflow: hidden; }
+  .grant-feature::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--terracotta-500); }
+  .grant-feature .eyebrow-g { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta-600); font-weight: 600; margin-bottom: 10px; }
+  .grant-feature h3 { font-family: var(--font-serif); font-weight: 600; font-size: 26px; line-height: 1.25; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .grant-feature p { font-family: var(--font-serif); font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
+  .grant-feature .funders { font-family: var(--font-sans); font-size: 13px; color: var(--ink-3); }
+  .grant-phases { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .grant-phase { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; border: 1px solid var(--border-1); border-radius: 8px; background: var(--paper-2); }
+  .grant-phase .yr { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+  .grant-phase .amt { font-family: var(--font-serif); font-weight: 600; font-size: 24px; color: var(--terracotta-600); }
+  .grant-phase.total { background: var(--terracotta-500); border-color: var(--terracotta-500); }
+  .grant-phase.total .yr, .grant-phase.total .amt { color: var(--paper); }
+  .grant-ledger { display: flex; flex-direction: column; }
+  .grant-row { display: grid; grid-template-columns: 1.5fr 1fr 110px; gap: 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(250,246,239,0.14); }
+  .grant-row:first-child { border-top: 1px solid rgba(250,246,239,0.14); }
+  .grant-row .gt { font-family: var(--font-serif); font-weight: 600; font-size: 16px; color: var(--paper); line-height: 1.35; }
+  .grant-row .gm { font-family: var(--font-sans); font-size: 12px; color: var(--moss-200); margin-top: 4px; }
+  .grant-row .role { display: inline-block; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 8px; background: rgba(250,246,239,0.12); color: var(--ochre-100); }
+  .grant-row .role.pi { background: var(--ochre-200); color: var(--moss-700); }
+  .grant-bar { height: 10px; background: rgba(250,246,239,0.08); border-radius: 999px; overflow: hidden; }
+  .grant-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ochre-300), var(--terracotta-300)); }
+  .grant-row .ga { font-family: var(--font-mono); font-size: 14px; color: var(--ochre-100); text-align: right; }
+  .grant-note { font-family: var(--font-sans); font-size: 12px; color: var(--moss-200); margin-top: 16px; }
+  @media (max-width: 980px) {
+    .grant-kpis { grid-template-columns: repeat(2, 1fr); }
+    .grant-kpi:nth-child(2) { border-right: 0; }
+    .grant-kpi:nth-child(-n+2) { border-bottom: 1px solid rgba(250,246,239,0.18); }
+    .grant-feature { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .grant-kpi .n { font-size: 30px; }
+    .grant-feature { padding: 24px; }
+    .grant-row { grid-template-columns: 1fr 90px; gap: 10px 16px; }
+    .grant-row .grant-bar { grid-column: 1 / -1; grid-row: 2; }
+  }
+
   /* --- Consulting --- */
   .consult-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
   .clients { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--border-1); border: 1px solid var(--border-1); border-radius: 8px; overflow: hidden; }
@@ -367,6 +414,7 @@
       <a href="#about">About</a>
       <a href="#publications">Publications</a>
       <a href="#code">Code</a>
+      <a href="#grants">Grants</a>
       <a href="#teaching">Teaching</a>
       <a href="#consulting">Consulting</a>
       <a href="#news">News</a>
@@ -394,9 +442,9 @@
 
   <div class="container">
     <div class="stats">
-      <div class="stat"><div class="n">2,168</div><div class="l">Citations · Scholar</div></div>
-      <div class="stat"><div class="n"><span class="js-gh-repos">134</span></div><div class="l">Repos · GitHub</div></div>
-      <div class="stat"><div class="n"><span class="js-gh-stars">447</span></div><div class="l">GitHub <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="color:var(--ochre-400);"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></div></div>
+      <div class="stat"><div class="n">2,333</div><div class="l">Citations · Scholar</div></div>
+      <div class="stat"><div class="n"><span class="js-gh-repos">139</span></div><div class="l">Repos · GitHub</div></div>
+      <div class="stat"><div class="n"><span class="js-gh-stars">458</span></div><div class="l">GitHub <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="color:var(--ochre-400);"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></div></div>
       <div class="stat"><div class="n">GWU</div><div class="l">Geography · DGS</div></div>
     </div>
   </div>
@@ -451,9 +499,9 @@
       <div class="cites-chart-head">
         <div>
           <div class="cites-chart-eyebrow">Cumulative citations</div>
-          <div class="cites-chart-total">2,142 <span>by 2026</span></div>
+          <div class="cites-chart-total">2,333 <span>by 2026</span></div>
         </div>
-        <div class="cites-chart-note">Source: Google Scholar · updated Jan 2026</div>
+        <div class="cites-chart-note">Source: Google Scholar · updated Dec 2026</div>
       </div>
       <svg class="cites-chart" viewBox="0 0 1040 260" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -464,34 +512,36 @@
         </defs>
         <!-- gridlines -->
         <g class="grid" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.35">
-          <line x1="40" x2="1000" y1="40"  y2="40"/>
-          <line x1="40" x2="1000" y1="100" y2="100"/>
-          <line x1="40" x2="1000" y1="160" y2="160"/>
+          <line x1="40" x2="1000" y1="76"  y2="76"/>
+          <line x1="40" x2="1000" y1="112" y2="112"/>
+          <line x1="40" x2="1000" y1="148" y2="148"/>
+          <line x1="40" x2="1000" y1="184" y2="184"/>
           <line x1="40" x2="1000" y1="220" y2="220"/>
         </g>
         <!-- y labels -->
         <g class="ylab" font-family="var(--font-mono)" font-size="10" fill="currentColor" opacity="0.55">
-          <text x="32" y="44"  text-anchor="end">2,000</text>
-          <text x="32" y="104" text-anchor="end">1,500</text>
-          <text x="32" y="164" text-anchor="end">1,000</text>
-          <text x="32" y="224" text-anchor="end">500</text>
+          <text x="32" y="80"  text-anchor="end">2,000</text>
+          <text x="32" y="116" text-anchor="end">1,500</text>
+          <text x="32" y="152" text-anchor="end">1,000</text>
+          <text x="32" y="188" text-anchor="end">500</text>
         </g>
-        <!-- Cumulative series: 25, 85, 145, 225, 325, 440, 560, 705, 865, 1070, 1295, 1515, 1710, 1940, 2135, 2142 -->
-        <!-- x: 40 + i*64, y: 220 - (v/2142)*180 (baseline y=220, top y=40) -->
+        <!-- Cumulative series from Google Scholar per-year counts (Dec 2026; 2009–10 folded into 2011):
+             53, 106, 164, 239, 321, 421, 523, 659, 804, 1010, 1227, 1450, 1640, 1883, 2086, 2278 -->
+        <!-- x: 40 + i*64, y: 220 - (v/2500)*180 (baseline y=220) -->
         <!-- Area path -->
         <path class="cites-area"
               d="M 40,220
-                 L 40,218 104,213 168,208 232,201 296,193 360,183 424,173 488,161 552,148 616,131 680,112 744,94 808,78 872,57 936,41 1000,40
+                 L 40,216.2 104,212.4 168,208.2 232,202.8 296,196.9 360,189.7 424,182.3 488,172.6 552,162.1 616,147.3 680,131.7 744,115.6 808,101.9 872,84.4 936,69.8 1000,56.0
                  L 1000,220 Z"
               fill="url(#citesFill)"/>
         <!-- Stroke path -->
         <path class="cites-line"
-              d="M 40,218 L 104,213 168,208 232,201 296,193 360,183 424,173 488,161 552,148 616,131 680,112 744,94 808,78 872,57 936,41 1000,40"
+              d="M 40,216.2 L 104,212.4 168,208.2 232,202.8 296,196.9 360,189.7 424,182.3 488,172.6 552,162.1 616,147.3 680,131.7 744,115.6 808,101.9 872,84.4 936,69.8 1000,56.0"
               fill="none" stroke="var(--terracotta-500)" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round"/>
         <!-- End dot -->
-        <circle cx="1000" cy="40" r="4.5" fill="var(--terracotta-500)"/>
-        <circle cx="1000" cy="40" r="8" fill="var(--terracotta-500)" opacity="0.18"/>
+        <circle cx="1000" cy="56" r="4.5" fill="var(--terracotta-500)"/>
+        <circle cx="1000" cy="56" r="8" fill="var(--terracotta-500)" opacity="0.18"/>
         <!-- x labels -->
         <g class="xlab" font-family="var(--font-mono)" font-size="10" fill="currentColor" opacity="0.55">
           <text x="40"   y="246" text-anchor="middle">'11</text>
@@ -503,9 +553,9 @@
         </g>
       </svg>
       <div class="cites-chart-foot">
-        <div class="mile"><span class="mile-n">h-index</span><span class="mile-v">22</span></div>
-        <div class="mile"><span class="mile-n">i10-index</span><span class="mile-v">25</span></div>
-        <div class="mile"><span class="mile-n">Since 2020</span><span class="mile-v">1,417 cites</span></div>
+        <div class="mile"><span class="mile-n">h-index</span><span class="mile-v">24</span></div>
+        <div class="mile"><span class="mile-n">i10-index</span><span class="mile-v">26</span></div>
+        <div class="mile"><span class="mile-n">Since 2021</span><span class="mile-v">1,272 cites</span></div>
       </div>
     </div>
 
@@ -668,6 +718,71 @@
 
     <div id="extra-pubs" class="pub-list" style="display: none; margin-top: 20px;">
 
+      <article class="pub" data-doi="10.1109/JSTARS.2026.3708028">
+        <div class="yr">2026</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1109/JSTARS.2026.3708028" target="_blank">Lite Learning: Efficient crop classification in Tanzania using feature extraction with machine learning and crowd sourcing</a></h3>
+          <div class="au"><b>Mann, M. L.</b>, Colson, L., Nealon, R., Engstrom, R., Nakacwa, S.</div>
+          <div class="vn"><b>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</b> · 19, 24506–24519</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1109/JSTARS.2026.3708028"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.21105/joss.10812">
+        <div class="yr">2026</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.21105/joss.10812" target="_blank">GeoWombat: Scalable geospatial and remote sensing analysis in Python</a></h3>
+          <div class="au">Graesser, J., <b>Mann, M. L.</b>, Hardtke, L., Denham, R., Xu, S.</div>
+          <div class="vn"><b>Journal of Open Source Software</b> · 11(125), 10812</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.21105/joss.10812"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1038/s43247-026-03824-1">
+        <div class="yr">2026</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1038/s43247-026-03824-1" target="_blank">Long-term monitoring of active layer thickness confirms global permafrost degradation</a></h3>
+          <div class="au">Streletskiy, D. A., Nyland, K. E., Shiklomanov, N. I., Haggerty, E., <b>Mann, M. L.</b>, et al.</div>
+          <div class="vn"><b>Communications Earth &amp; Environment</b> · 7(1), 671</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1038/s43247-026-03824-1"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1016/j.socscimed.2026.119644">
+        <div class="yr">2026</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1016/j.socscimed.2026.119644" target="_blank">Diets, politics, and camel economies: A qualitative One Health study of zoonotic disease risk in pastoralist regions of eastern Ethiopia</a></h3>
+          <div class="au">Carruth, L., Ayele, C., Nemera, A. H., Thapa, S., Melaku, S. K., Tefera, Y. M., Drake, J. M., Müller, M. A., <b>Mann, M. L.</b>, Atia, M., Roess, A.</div>
+          <div class="vn"><b>Social Science &amp; Medicine</b> · 406, 119644</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.socscimed.2026.119644"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.2139/ssrn.7360015">
+        <div class="yr">2026</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.2139/ssrn.7360015" target="_blank">Sparse feature selection, not deep learning capacity, drives spatial transfer in crop classification</a></h3>
+          <div class="au"><b>Mann, M. L.</b>, Venkatachalam, S., Kacha, D., Sheth, D., Engstrom, R., Jafari, A.</div>
+          <div class="vn"><b>SSRN</b> · Preprint</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.2139/ssrn.7360015"></div>
+        </div>
+      </article>
+
       <article class="pub" data-doi="10.21105/joss.09009">
         <div class="yr">2025</div>
         <div>
@@ -681,16 +796,133 @@
         </div>
       </article>
 
-      <article class="pub" data-doi="10.1016/j.agrformet.2018.11.002">
-        <div class="yr">2019</div>
+      <article class="pub" data-doi="10.1596/1813-9450-11202">
+        <div class="yr">2025</div>
         <div>
-          <h3 class="tt"><a href="https://doi.org/10.1016/j.agrformet.2018.11.002" target="_blank">Monitoring crop phenology using a smartphone based near-surface remote sensing approach</a></h3>
-          <div class="au">Hufkens, K., Melaas, E. K., <b>Mann, M. L.</b>, Foster, T., Ceballos, F., Robles, M., Kramer, B.</div>
-          <div class="vn"><b>Agricultural and Forest Meteorology</b> · 265, 327–337</div>
+          <h3 class="tt"><a href="https://doi.org/10.1596/1813-9450-11202" target="_blank">Nowcasting disruptions to human capital formation: Evidence from high-frequency household and geospatial data in rural Malawi</a></h3>
+          <div class="au">Tennant, E. J., Michuda, A., Upton, J. B., Chamorro, A., Engstrom, R., <b>Mann, M. L.</b>, Newhouse, D., Weber, M., Barrett, C. B.</div>
+          <div class="vn"><b>World Bank Policy Research Working Paper</b> · No. 11202</div>
         </div>
         <div class="right">
           <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
-          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.agrformet.2018.11.002"></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1596/1813-9450-11202"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.3390/urbansci7040116">
+        <div class="yr">2023</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.3390/urbansci7040116" target="_blank">Mapping deprived urban areas using open geospatial data and machine learning in Africa</a></h3>
+          <div class="au">Owusu, M., Engstrom, R., Thomson, D., Kuffer, M., <b>Mann, M. L.</b></div>
+          <div class="vn"><b>Urban Science</b> · 7(4), 116</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.3390/urbansci7040116"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1371/journal.pone.0280230">
+        <div class="yr">2023</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1371/journal.pone.0280230" target="_blank">Estimating acid soil effects on selected cereal crop productivities in Ethiopia: Comparing economic cost-effectiveness of lime and fertilizer applications</a></h3>
+          <div class="au">Warner, J. M., <b>Mann, M. L.</b>, Chamberlin, J., Tizale, C. Y.</div>
+          <div class="vn"><b>PLOS ONE</b> · 18(1), e0280230</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1371/journal.pone.0280230"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1007/978-3-031-05182-1_33">
+        <div class="yr">2023</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1007/978-3-031-05182-1_33" target="_blank">Reflecting on the YouthMappers movement</a></h3>
+          <div class="au">Anderson, J., Blevins, C., Cowan, N., Carney-Nedelman, D., Clark, C., Crino, M., Engstrom, R., Hinton, R., <b>Mann, M. L.</b>, McCusker, B., Nealon, R., Solís, P., Zeballos, M.</div>
+          <div class="vn"><b>Open Mapping towards Sustainable Development Goals</b> · Springer, 365–370 (book chapter)</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1007/978-3-031-05182-1_33"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1371/journal.pone.0254723">
+        <div class="yr">2021</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1371/journal.pone.0254723" target="_blank">Relationships of climate, human activity, and fire history to spatiotemporal variation in annual fire probability across California</a></h3>
+          <div class="au">Park, I. W., <b>Mann, M. L.</b>, Flint, L. E., Flint, A. L., Moritz, M.</div>
+          <div class="vn"><b>PLOS ONE</b> · 16(11), e0254723</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1371/journal.pone.0254723"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1080/02681102.2020.1811945">
+        <div class="yr">2021</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1080/02681102.2020.1811945" target="_blank">Open data for algorithms: Mapping poverty in Belize using open satellite derived features and machine learning</a></h3>
+          <div class="au">Hersh, J., Engstrom, R., <b>Mann, M. L.</b></div>
+          <div class="vn"><b>Information Technology for Development</b> · 27(2), 263–292</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1080/02681102.2020.1811945"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.3390/rs13193962">
+        <div class="yr">2021</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.3390/rs13193962" target="_blank">Evaluating the ability to use contextual features derived from multi-scale satellite imagery to map spatial patterns of urban attributes and population distributions</a></h3>
+          <div class="au">Chao, S., Engstrom, R., <b>Mann, M. L.</b>, Bedada, A.</div>
+          <div class="vn"><b>Remote Sensing</b> · 13(19), 3962</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.3390/rs13193962"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1016/j.gloenvcha.2019.03.007">
+        <div class="yr">2019</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1016/j.gloenvcha.2019.03.007" target="_blank">The relative influence of climate and housing development on current and projected future fire patterns and structure loss across three California landscapes</a></h3>
+          <div class="au">Syphard, A. D., Rustigian-Romsos, H., <b>Mann, M. L.</b>, Conlisk, E., Moritz, M. A., Ackerly, D.</div>
+          <div class="vn"><b>Global Environmental Change</b> · 56, 41–55</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.gloenvcha.2019.03.007"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1109/jurse.2019.8809041">
+        <div class="yr">2019</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1109/jurse.2019.8809041" target="_blank">Evaluating the relationship between contextual features derived from very high spatial resolution imagery and urban attributes: A case study in Sri Lanka</a></h3>
+          <div class="au">Engstrom, R., Harrison, R., <b>Mann, M. L.</b>, Fletcher, A.</div>
+          <div class="vn"><b>Joint Urban Remote Sensing Event (JURSE)</b> · IEEE, 1–4</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1109/jurse.2019.8809041"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1007/978-3-319-71025-9_79-1">
+        <div class="yr">2018</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1007/978-3-319-71025-9_79-1" target="_blank">Agricultural impacts of the 2015/2016 drought in Ethiopia using high-resolution data fusion methodologies</a></h3>
+          <div class="au">Warner, J. M., <b>Mann, M. L.</b></div>
+          <div class="vn"><b>Handbook of Climate Change Resilience</b> · Springer (book chapter)</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1007/978-3-319-71025-9_79-1"></div>
         </div>
       </article>
 
@@ -707,29 +939,81 @@
         </div>
       </article>
 
-      <article class="pub" data-doi="10.1016/j.ecolecon.2013.11.008">
+      <article class="pub" data-doi="10.1016/j.ecolecon.2013.11.014">
         <div class="yr">2014</div>
         <div>
-          <h3 class="tt"><a href="https://doi.org/10.1016/j.ecolecon.2013.11.008" target="_blank">Pasture conversion and competitive cattle rents in the Amazon</a></h3>
+          <h3 class="tt"><a href="https://doi.org/10.1016/j.ecolecon.2013.11.014" target="_blank">Pasture conversion and competitive cattle rents in the Amazon</a></h3>
           <div class="au"><b>Mann, M. L.</b>, Kaufmann, R. K., Bauer, D. M., Gopal, S., Nomack, M., Womack, J., Sullivan, K., Soares-Filho, B.</div>
           <div class="vn"><b>Ecological Economics</b> · 97, 182–190</div>
         </div>
         <div class="right">
           <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
-          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.ecolecon.2013.11.008"></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.ecolecon.2013.11.014"></div>
         </div>
       </article>
 
-      <article class="pub" data-doi="10.1016/j.ecolecon.2010.03.011">
-        <div class="yr">2010</div>
+      <article class="pub" data-doi="10.5539/eer.v3n1p158">
+        <div class="yr">2013</div>
         <div>
-          <h3 class="tt"><a href="https://doi.org/10.1016/j.ecolecon.2010.03.011" target="_blank">The economics of cropland conversion in Amazonia: The importance of agricultural rent</a></h3>
-          <div class="au"><b>Mann, M. L.</b>, Kaufmann, R. K., Bauer, D., Gopal, S., Vera-Diaz, M. D. C., Nepstad, D., Merry, F., Kallay, J., Amacher, G.</div>
-          <div class="vn"><b>Ecological Economics</b> · 69(7), 1505–1509</div>
+          <h3 class="tt"><a href="https://doi.org/10.5539/eer.v3n1p158" target="_blank">The financial viability of solar photovoltaic canopies as urban climate change mitigation: An analysis of the potential utilization of public space in Boston, Massachusetts</a></h3>
+          <div class="au">Hunter, C., Baldwin, J. G., <b>Mann, M. L.</b></div>
+          <div class="vn"><b>Energy and Environment Research</b> · 3(1), 158–168</div>
         </div>
         <div class="right">
           <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
-          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.ecolecon.2010.03.011"></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.5539/eer.v3n1p158"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1007/s10640-012-9562-6">
+        <div class="yr">2012</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1007/s10640-012-9562-6" target="_blank">Ecosystem service value and agricultural conversion in the Amazon: Implications for policy intervention</a></h3>
+          <div class="au"><b>Mann, M. L.</b>, Kaufmann, R. K., Bauer, D. M., Gopal, S., Baldwin, J. G., Vera-Diaz, M. D. C.</div>
+          <div class="vn"><b>Environmental and Resource Economics</b> · 53(2), 279–295</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1007/s10640-012-9562-6"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1016/j.ecolecon.2010.02.008">
+        <div class="yr">2010</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1016/j.ecolecon.2010.02.008" target="_blank">The economics of cropland conversion in Amazonia: The importance of agricultural rent</a></h3>
+          <div class="au"><b>Mann, M. L.</b>, Kaufmann, R. K., Bauer, D., Gopal, S., Vera-Diaz, M. D. C., Nepstad, D., Merry, F., Kallay, J., Amacher, G.</div>
+          <div class="vn"><b>Ecological Economics</b> · 69(7), 1503–1509</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.ecolecon.2010.02.008"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1016/j.enpol.2008.09.052">
+        <div class="yr">2009</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1016/j.enpol.2008.09.052" target="_blank">Horizontal and vertical transmissions in the US oil supply chain</a></h3>
+          <div class="au">Kaufmann, R. K., Dées, S., <b>Mann, M. L.</b></div>
+          <div class="vn"><b>Energy Policy</b> · 37(2), 644–650</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.enpol.2008.09.052"></div>
+        </div>
+      </article>
+
+      <article class="pub" data-doi="10.1016/j.eneco.2008.04.010">
+        <div class="yr">2008</div>
+        <div>
+          <h3 class="tt"><a href="https://doi.org/10.1016/j.eneco.2008.04.010" target="_blank">Oil prices: The role of refinery utilization, futures markets and non-linearities</a></h3>
+          <div class="au">Kaufmann, R. K., Dées, S., Gasteuil, A., <b>Mann, M. L.</b></div>
+          <div class="vn"><b>Energy Economics</b> · 30(5), 2609–2622</div>
+        </div>
+        <div class="right">
+          <div><span class="cites js-cites">…</span><div class="cites-l">Citations</div></div>
+          <div class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-doi="10.1016/j.eneco.2008.04.010"></div>
         </div>
       </article>
 
@@ -742,7 +1026,7 @@
   <div class="container">
     <div class="section-head">
       <h2><span class="num">03</span>Code &amp; open source</h2>
-      <a class="sublink" href="https://github.com/mmann1123" target="_blank" rel="noopener">All 134 repositories on GitHub →</a>
+      <a class="sublink" href="https://github.com/mmann1123" target="_blank" rel="noopener">All 138 repositories on GitHub →</a>
     </div>
 
     <div class="code-hero">
@@ -751,8 +1035,8 @@
         <div class="proj-desc"><strong>pyGIS™</strong> — an online textbook covering the core of geospatial Python — vector &amp; raster data, remote sensing, machine learning, and deep learning applications. Widely used as a university course companion.</div>
         <div class="proj-meta">
           <span class="met"><span class="lang-dot" style="background:#f1c40f;"></span>Jupyter Notebook</span>
-          <span class="met">★ 193</span>
-          <span class="met">⑂ 37</span>
+          <span class="met">★ 199</span>
+          <span class="met">⑂ 38</span>
           <span class="met" style="margin-left:auto;color:var(--terracotta-600);">pygis.io →</span>
         </div>
       </a>
@@ -763,7 +1047,7 @@
         <div class="proj-meta">
           <span class="met"><span class="lang-dot" style="background:#f1c40f;"></span>Jupyter Notebook</span>
           <span class="met">★ 198</span>
-          <span class="met">⑂ 14</span>
+          <span class="met">⑂ 17</span>
           <span class="met" style="margin-left:auto;color:var(--terracotta-600);">readthedocs →</span>
         </div>
       </a>
@@ -785,7 +1069,7 @@
         <div class="proj-desc">Python bindings for U.S. Census Bureau APIs and geographic boundary files. A tidy interface to ACS, decennial, and boundary data.</div>
         <div class="proj-meta">
           <span class="met"><span class="lang-dot" style="background:#3572A5;"></span>Python</span>
-          <span class="met">★ 12</span>
+          <span class="met">★ 17</span>
         </div>
       </a>
 
@@ -812,12 +1096,87 @@
   </div>
 </section>
 
+<!-- =============== GRANTS =============== -->
+<section class="band grants" id="grants">
+  <div class="container">
+    <div class="section-head">
+      <h2><span class="num">04</span>Research grants</h2>
+      <span class="sublink">Competitive funding · 2018–2027</span>
+    </div>
+
+    <div class="grant-kpis">
+      <div class="grant-kpi"><div class="n">$4.9M</div><div class="l">Total value of funded projects</div></div>
+      <div class="grant-kpi"><div class="n">$2.4M</div><div class="l">As PI or Co-PI</div></div>
+      <div class="grant-kpi"><div class="n">13</div><div class="l">Awards</div></div>
+      <div class="grant-kpi"><div class="n">9</div><div class="l">Funders</div></div>
+    </div>
+
+    <div class="grant-feature">
+      <div>
+        <div class="eyebrow-g">Current · Co-PI</div>
+        <h3>Crisis-resilient school meals in Haiti: Food system analysis and anticipatory data</h3>
+        <p>Combining market price monitoring, satellite data, and forecasting to help school-meal programs in Haiti anticipate food-system shocks before they hit.</p>
+        <div class="funders">Rockefeller Foundation · Longer Tables Fund · World Central Kitchen</div>
+      </div>
+      <div class="grant-phases">
+        <div class="grant-phase"><span class="yr">Award · Jan 2026</span><span class="amt">$450K</span></div>
+        <div class="grant-phase"><span class="yr">Renewal · Jan 2027</span><span class="amt">$150K</span></div>
+        <div class="grant-phase total"><span class="yr">Total</span><span class="amt">$600K</span></div>
+      </div>
+    </div>
+
+    <div class="grant-ledger">
+        <div class="grant-row">
+          <div><div class="gt">Ecology of MERS-CoV in camels, humans, and wildlife in Ethiopia</div><div class="gm"><span class="role">Senior personnel</span>National Science Foundation · EEID · 2018–2022</div></div>
+          <div class="grant-bar"><span style="width:100.0%"></span></div>
+          <div class="ga">$2.49M</div>
+        </div>
+        <div class="grant-row">
+          <div><div class="gt">YouthMappers Open Geospatial Data Activity (YODA)</div><div class="gm"><span class="role">Co-PI</span>USAID · 2024</div></div>
+          <div class="grant-bar"><span style="width:60.3%"></span></div>
+          <div class="ga">$904K</div>
+        </div>
+        <div class="grant-row">
+          <div><div class="gt">YouthMappers University Consortium: Building open spatial data for economic development and community resilience</div><div class="gm"><span class="role">Co-PI</span>USAID · 2018–2024</div></div>
+          <div class="grant-bar"><span style="width:44.5%"></span></div>
+          <div class="ga">$492K</div>
+        </div>
+        <div class="grant-row">
+          <div><div class="gt">Fire occurrence probability model development</div><div class="gm"><span class="role">Co-PI</span>CAL FIRE · 2018–2019</div></div>
+          <div class="grant-bar"><span style="width:30.1%"></span></div>
+          <div class="ga">$225K</div>
+        </div>
+        <div class="grant-row">
+          <div><div class="gt">Enhancing pedestrian accessibility using OpenStreetMap</div><div class="gm"><span class="role pi">PI</span>Meta · three awards · 2024–2025</div></div>
+          <div class="grant-bar"><span style="width:17.4%"></span></div>
+          <div class="ga">$75K</div>
+        </div>
+        <div class="grant-row">
+          <div><div class="gt">YouthMappers 3D</div><div class="gm"><span class="role pi">PI</span>Cesium GS · 2024</div></div>
+          <div class="grant-bar"><span style="width:11.0%"></span></div>
+          <div class="ga">$30K</div>
+        </div>
+        <div class="grant-row">
+          <div><div class="gt">Fire probability modeling for avoided emissions</div><div class="gm">CAL FIRE · Fire &amp; Resource Assessment Program · 2021–2024</div></div>
+          <div class="grant-bar"><span style="width:10.8%"></span></div>
+          <div class="ga">$29K</div>
+        </div>
+        <div class="grant-row">
+          <div><div class="gt">Impacts of private investments in transforming smallholder farming</div><div class="gm"><span class="role">Co-PI</span>Global Food Institute · 2024</div></div>
+          <div class="grant-bar"><span style="width:10.4%"></span></div>
+          <div class="ga">$27K</div>
+        </div>
+    </div>
+    <div class="grant-note">Bar length on a square-root scale. Amounts are total award values.</div>
+  </div>
+</section>
+
 <!-- =============== TEACHING =============== -->
 <section class="band alt" id="teaching">
   <a href="https://geography.columbian.gwu.edu/" target="_blank" rel="noopener" class="teaching-link" style="text-decoration:none;color:inherit;display:block;">
   <div class="container">
     <div class="section-head">
-      <h2><span class="num">04</span>Teaching</h2>
+      <h2><span class="num">05</span>Teaching</h2>
       <span class="sublink">GWU Geography &amp; Environment →</span>
     </div>
     <div class="teach-grid">
@@ -850,23 +1209,19 @@
 <section class="band" id="consulting">
   <div class="container">
     <div class="section-head">
-      <h2><span class="num">05</span>Consulting with pyGIS™</h2>
+      <h2><span class="num">06</span>Consulting with pyGIS™</h2>
     </div>
     <div class="consult-grid">
       <div>
         <p style="font-family:var(--font-serif);font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 18px;">Over 15 years of consulting with public-sector agencies and private geospatial firms — building end-to-end pipelines that combine satellite imagery, spatial econometrics, and machine learning. Engagements typically span scoping, data architecture, model development, and delivery of reproducible workflows to client teams.</p>
         <p style="font-family:var(--font-serif);font-size:17px;line-height:1.75;color:var(--ink-2);margin:0;">Recent work has covered crop-loss forecasting, urban deprivation mapping, electricity reliability from night-lights, and agricultural productivity in data-sparse regions.</p>
-        <p style="font-family:var(--font-serif);font-size:17px;line-height:1.75;color:var(--ink);margin:20px 0 0;">Request for service: Please email <a href="mailto:mmann1123@gwu.com" style="color:var(--terracotta-600);">mmann1123@gwu.com</a></p>
+        <p style="font-family:var(--font-serif);font-size:17px;line-height:1.75;color:var(--ink);margin:20px 0 0;">Request for service: Please email <a href="mailto:mmann1123@gwu.edu" style="color:var(--terracotta-600);">mmann1123@gwu.edu</a></p>
       </div>
       <div class="clients">
         <div class="client"><div class="org">The World Bank</div><div class="role">Crop modeling · Welfare mapping</div></div>
         <div class="client"><div class="org">U.S. Treasury</div><div class="role">Geospatial data strategy</div></div>
-        <div class="client"><div class="org">USAID</div><div class="role">Funded PI</div></div>
-        <div class="client"><div class="org">Meta</div><div class="role">Funded research</div></div>
+        <div class="client"><div class="org">Fraym</div><div class="role">Remote sensing · ML pipelines</div></div>
         <div class="client"><div class="org">IFPRI</div><div class="role">Agricultural analytics</div></div>
-        <div class="client"><div class="org">NSF</div><div class="role">Interdisciplinary PI</div></div>
-        <div class="client"><div class="org">Rockefeller Foundation</div><div class="role">Funded research</div></div>
-        <div class="client"><div class="org">World Central Kitchen</div><div class="role">Funded research</div></div>
       </div>
     </div>
   </div>
@@ -876,18 +1231,13 @@
 <section class="band alt" id="news">
   <div class="container">
     <div class="section-head">
-      <h2><span class="num">06</span>News &amp; talks</h2>
+      <h2><span class="num">07</span>News &amp; talks</h2>
     </div>
     <div class="news-list">
       <div class="news-item">
-        <div class="date">Apr 2026</div>
-        <div class="kind">Talk</div>
-        <div class="txt">Invited session organizer, AAAS Annual Meeting — geospatial AI for sustainability.</div>
-      </div>
-      <div class="news-item">
         <div class="date">Mar 2026</div>
         <div class="kind">Release</div>
-        <div class="txt"><b>pytidycensus v0.1</b> released — tidy Python interface for U.S. Census APIs.</div>
+        <div class="txt"><b>pytidycensus v1.2</b> released — tidy Python interface for U.S. Census APIs.</div>
       </div>
       <div class="news-item">
         <div class="date">Nov 2025</div>
@@ -912,7 +1262,7 @@
 <section class="band" id="contact">
   <div class="container">
     <div class="section-head">
-      <h2><span class="num">07</span>Contact</h2>
+      <h2><span class="num">08</span>Contact</h2>
     </div>
     <div class="contact-grid contact">
       <div>
